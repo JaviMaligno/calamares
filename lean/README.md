@@ -245,3 +245,12 @@ $env:ELAN_HOME = 'C:\Users\Usuario\.elan'
 lake build
 lake env lean Calamares/Square.lean  # imprime los axiomas del bloque nuevo
 ```
+
+## Al añadir o revisar teoremas
+
+- Una identidad nueva del paper se replica en `Calamares/Identities.lean` con su comentario de
+  correspondencia (teorema del paper ↔ script de `code/`).
+- Para dar por bueno un teorema (también el que escribe un agente), un build verde no basta: no
+  prueba que el enunciado no sea vacuo. Comprobar con un **control negativo** (la versión falsa del
+  enunciado debe ser rechazada) y con `#print axioms` (solo `propext`, `Classical.choice`,
+  `Quot.sound`).
